@@ -53,7 +53,8 @@ const STAGES = [
 
 /**
  * MomoStory — GSAP ScrollTrigger pinned scroll sequence on desktop (lg+).
- * On mobile/tablet or prefers-reduced-motion, renders a clean interactive step showcase.
+ * Sized to fit 100% inside the viewport height (100vh) so all 5 steps and the
+ * complete crossfading image are always fully visible while scrolling.
  */
 export default function MomoStory() {
   const containerRef = useRef(null);
@@ -70,9 +71,9 @@ export default function MomoStory() {
       const st = ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top top',
-        end: () => `+=${STAGES.length * 420}`,
+        end: () => `+=${STAGES.length * 360}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.5,
         anticipatePin: 1,
         onUpdate: (self) => {
           const idx = Math.min(
@@ -101,31 +102,31 @@ export default function MomoStory() {
     <section
       id="momo-story"
       ref={containerRef}
-      className="relative bg-charcoal text-cream jaali-pattern-dark py-20 lg:py-0 lg:min-h-screen flex items-center overflow-hidden"
+      className="relative bg-charcoal text-cream jaali-pattern-dark py-16 lg:py-0 lg:h-[100svh] lg:min-h-[620px] flex items-center overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 lg:py-16">
-        {/* Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 lg:mb-12">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 lg:pt-16 lg:pb-6">
+        {/* Compact Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6 lg:mb-7">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-turmeric mb-3">
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-turmeric mb-2">
               <span className="w-6 h-[2px] bg-fire" />
               <span>The Momo Craft</span>
             </div>
             <RevealHeading
               as="h2"
-              lines={['Five Steps to', 'Steaming Perfection.']}
-              className="font-display text-3xl sm:text-5xl font-bold leading-[1.08] text-cream"
+              lines={['Five Steps to Steaming Perfection.']}
+              className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-[1.1] text-cream"
             />
           </div>
-          <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-cream/55 hidden lg:block">
-            Scroll to explore the craft
+          <p className="text-xs uppercase tracking-[0.2em] text-cream/55 hidden lg:block">
+            Scroll to explore • {STAGES[activeIndex].step} / 0{STAGES.length}
           </p>
         </div>
 
-        {/* Desktop & Mobile Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-          {/* Left: Step List (Horizontal snap-scroll on mobile, vertical timeline on lg+) */}
-          <div className="lg:col-span-6 relative lg:pl-8">
+        {/* Desktop & Mobile Layout — Fits completely in 100vh on desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left: Step List (Horizontal snap-scroll on mobile, compact accordion timeline on lg+) */}
+          <div className="lg:col-span-5 relative lg:pl-7">
             <div className="flex lg:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-turmeric/80 font-semibold mb-3">
               <span>Swipe &amp; tap steps</span>
               <span>&larr; &rarr;</span>
@@ -134,7 +135,7 @@ export default function MomoStory() {
             {/* Desktop Vertical Progress Track */}
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute left-1.5 top-2 bottom-2 w-[2px] bg-cream/15 rounded-full overflow-hidden"
+              className="hidden lg:block absolute left-1 top-2 bottom-2 w-[2px] bg-cream/15 rounded-full overflow-hidden"
             >
               <div
                 ref={progressBarRef}
@@ -145,7 +146,7 @@ export default function MomoStory() {
               />
             </div>
 
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4 pb-2 no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:block lg:space-y-4">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4 pb-2 no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:flex-col lg:gap-2.5">
               {STAGES.map((stage, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -153,16 +154,16 @@ export default function MomoStory() {
                     key={stage.step}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`w-[78vw] max-w-[290px] shrink-0 snap-center lg:w-full lg:max-w-none text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
+                    className={`w-[78vw] max-w-[290px] shrink-0 snap-center lg:w-full lg:max-w-none text-left px-4 py-3.5 lg:py-3 rounded-2xl border transition-all duration-300 ${
                       isActive
-                        ? 'bg-charcoal-light border-fire/60 shadow-[0_12px_32px_rgba(242,107,29,0.16)]'
-                        : 'bg-transparent border-cream/10 hover:border-cream/25 opacity-65 hover:opacity-90'
+                        ? 'bg-charcoal-light border-fire/65 shadow-[0_10px_28px_rgba(242,107,29,0.18)]'
+                        : 'bg-transparent border-cream/10 hover:border-cream/25 opacity-60 hover:opacity-90'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
                         <span
-                          className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full ${
+                          className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${
                             isActive
                               ? 'bg-fire text-cream'
                               : 'bg-cream/10 text-turmeric'
@@ -170,17 +171,21 @@ export default function MomoStory() {
                         >
                           {stage.step}
                         </span>
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-cream">
+                        <h3 className="font-display text-lg lg:text-xl font-bold text-cream">
                           {stage.title}
                         </h3>
                       </div>
-                      <span className="font-hindi text-sm text-turmeric/90">
+                      <span className="font-hindi text-xs lg:text-sm text-turmeric/90">
                         {stage.hindi}
                       </span>
                     </div>
+
+                    {/* Always visible on mobile cards; smoothly expands for active step on desktop */}
                     <p
-                      className={`mt-2 text-xs sm:text-sm leading-relaxed transition-colors ${
-                        isActive ? 'text-cream/85' : 'text-cream/60'
+                      className={`text-xs sm:text-sm leading-relaxed transition-all duration-300 overflow-hidden ${
+                        isActive
+                          ? 'mt-2 max-h-24 opacity-100 text-cream/85'
+                          : 'mt-2 max-h-24 opacity-80 text-cream/60 lg:mt-0 lg:max-h-0 lg:opacity-0'
                       }`}
                     >
                       {stage.description}
@@ -191,9 +196,9 @@ export default function MomoStory() {
             </div>
           </div>
 
-          {/* Right: Crossfading Editorial Image Stage */}
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full rounded-3xl overflow-hidden border border-cream/15 bg-charcoal-light shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          {/* Right: Complete Crossfading Editorial Image Stage (Always 100% visible inside viewport) */}
+          <div className="lg:col-span-7">
+            <div className="relative w-full h-[270px] sm:h-[340px] lg:h-[min(60vh,470px)] rounded-3xl overflow-hidden border border-cream/15 bg-charcoal-light shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               {STAGES.map((stage, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -220,7 +225,7 @@ export default function MomoStory() {
               })}
 
               {/* Floating Step Caption */}
-              <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
+              <div className="absolute bottom-4 left-5 right-5 z-20 flex items-end justify-between gap-4">
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.22em] text-turmeric font-semibold">
                     Step {STAGES[activeIndex].step} of 0{STAGES.length}
