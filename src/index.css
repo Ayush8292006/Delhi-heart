@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #14100E;
+  --color-charcoal-light: #1F1916;
+  --color-maroon: #A3201B;
+  --color-maroon-dark: #7D1713;
+  --color-fire: #F26B1D;
+  --color-fire-dark: #D9570D;
+  --color-turmeric: #F6B21B;
+  --color-cream: #FFF6E8;
+  --color-peach: #FBE3C8;
+  --color-peach-deep: #F3D1AE;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-hindi: 'Yatra One', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    overflow-x: clip;
+    scroll-behavior: auto; /* Controlled by Lenis */
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-fire);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle 3% paper-grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Subtle 5% Delhi-inspired jaali / arch line pattern on light cream sections */
+.jaali-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23A3201B' stroke-width='0.9' stroke-opacity='0.055'%3E%3Cpath d='M48 4 C30 16 18 32 18 54 L18 92 L78 92 L78 54 C78 32 66 16 48 4 Z'/%3E%3Cpath d='M0 48 L48 0 L96 48 L48 96 Z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Subtle 5% Delhi-inspired jaali / arch line pattern on dark charcoal sections */
+.jaali-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F6B21B' stroke-width='0.85' stroke-opacity='0.055'%3E%3Cpath d='M48 4 C30 16 18 32 18 54 L18 92 L78 92 L78 54 C78 32 66 16 48 4 Z'/%3E%3Cpath d='M0 48 L48 0 L96 48 L48 96 Z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Infinite marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow circular badge spin */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Gentle floating steam animation */
+@keyframes steam-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scaleY(0.9);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(6px, -36px, 0) scaleY(1.15);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steam-rise 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.steam-wisp-delay-1 {
+  animation-delay: 1.1s;
+}
+
+.steam-wisp-delay-2 {
+  animation-delay: 2.2s;
+}
+
+/* Hide scrollbars on horizontal tab bars while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .steam-wisp {
+    animation: none !important;
+  }
+}
