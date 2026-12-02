@@ -90,8 +90,8 @@ export default function OurStory() {
               leaves our kitchen fresh, hot, and full of heart.
             </motion.p>
 
-            {/* 3 Story Highlights */}
-            <div className="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* 3 Story Highlights (Horizontal snap-scroll on mobile) */}
+            <div className="mt-9 flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-4">
               {HIGHLIGHTS.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -101,7 +101,7 @@ export default function OurStory() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.05 }}
                     transition={{ duration: 0.55, delay: 0.15 + idx * 0.08 }}
-                    className="p-4 rounded-2xl bg-peach/70 border border-maroon/10"
+                    className="w-[74vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none p-4 rounded-2xl bg-peach/70 border border-maroon/10"
                   >
                     <span className="w-9 h-9 rounded-xl bg-charcoal text-turmeric flex items-center justify-center mb-3">
                       <Icon className="w-4 h-4" />

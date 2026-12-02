@@ -123,13 +123,18 @@ export default function MomoStory() {
         </div>
 
         {/* Desktop & Mobile Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Step List + Vertical Progress Line */}
-          <div className="lg:col-span-6 relative pl-6 sm:pl-8">
-            {/* Progress Track */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          {/* Left: Step List (Horizontal snap-scroll on mobile, vertical timeline on lg+) */}
+          <div className="lg:col-span-6 relative lg:pl-8">
+            <div className="flex lg:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-turmeric/80 font-semibold mb-3">
+              <span>Swipe &amp; tap steps</span>
+              <span>&larr; &rarr;</span>
+            </div>
+
+            {/* Desktop Vertical Progress Track */}
             <div
               aria-hidden="true"
-              className="absolute left-1.5 top-2 bottom-2 w-[2px] bg-cream/15 rounded-full overflow-hidden"
+              className="hidden lg:block absolute left-1.5 top-2 bottom-2 w-[2px] bg-cream/15 rounded-full overflow-hidden"
             >
               <div
                 ref={progressBarRef}
@@ -140,7 +145,7 @@ export default function MomoStory() {
               />
             </div>
 
-            <div className="space-y-4 sm:space-y-5">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4 pb-2 no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:block lg:space-y-4">
               {STAGES.map((stage, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -148,7 +153,7 @@ export default function MomoStory() {
                     key={stage.step}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
+                    className={`w-[78vw] max-w-[290px] shrink-0 snap-center lg:w-full lg:max-w-none text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
                       isActive
                         ? 'bg-charcoal-light border-fire/60 shadow-[0_12px_32px_rgba(242,107,29,0.16)]'
                         : 'bg-transparent border-cream/10 hover:border-cream/25 opacity-65 hover:opacity-90'

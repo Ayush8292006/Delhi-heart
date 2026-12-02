@@ -126,7 +126,13 @@ export default function SignatureMenu() {
           })}
         </div>
 
-        {/* Animated Menu Grid */}
+        {/* Mobile Swipe Hint */}
+        <div className="flex sm:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-maroon/75 font-semibold mb-3">
+          <span>Swipe cards</span>
+          <span>&larr; &rarr;</span>
+        </div>
+
+        {/* Animated Menu Grid (Horizontal snap-scroll on mobile, grid on sm+) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -134,7 +140,7 @@ export default function SignatureMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
             transition={{ duration: 0.32, ease: 'easeOut' }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6"
           >
             {filteredItems.map((item, idx) => {
               const imgObj = images[item.imageKey] || images.steamedVeg;
@@ -143,14 +149,14 @@ export default function SignatureMenu() {
                   key={item.id}
                   initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
                   whileHover={
                     prefersReduced
                       ? undefined
                       : { y: -6, rotateZ: idx % 2 === 0 ? -0.6 : 0.6 }
                   }
-                  className="group flex flex-col bg-cream rounded-3xl overflow-hidden border border-charcoal/10 shadow-[0_10px_30px_rgba(20,16,14,0.06)] hover:shadow-[0_18px_40px_rgba(163,32,27,0.14)] transition-shadow"
+                  className="group w-[80vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none flex flex-col bg-cream rounded-3xl overflow-hidden border border-charcoal/10 shadow-[0_10px_30px_rgba(20,16,14,0.06)] hover:shadow-[0_18px_40px_rgba(163,32,27,0.14)] transition-shadow"
                 >
                   {/* Image */}
                   <div className="relative aspect-[4/3] overflow-hidden">

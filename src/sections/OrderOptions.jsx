@@ -79,7 +79,12 @@ export default function OrderOptions() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="flex lg:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-maroon/75 font-semibold mb-3">
+          <span>Swipe options</span>
+          <span>&larr; &rarr;</span>
+        </div>
+
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-3 lg:gap-6">
           {OPTIONS.map((opt, idx) => {
             const Icon = opt.icon;
             const CtaIcon = opt.ctaIcon;
@@ -91,7 +96,7 @@ export default function OrderOptions() {
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.55, delay: idx * 0.1 }}
                 whileHover={prefersReduced ? undefined : { y: -6 }}
-                className="flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-cream border border-charcoal/10 shadow-[0_12px_32px_rgba(20,16,14,0.06)]"
+                className="w-[84vw] max-w-[340px] shrink-0 snap-center lg:w-auto lg:max-w-none flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-cream border border-charcoal/10 shadow-[0_12px_32px_rgba(20,16,14,0.06)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-6">

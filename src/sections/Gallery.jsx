@@ -50,15 +50,20 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Responsive Masonry Grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-4 gap-4 space-y-4">
+        <div className="flex sm:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-maroon/75 font-semibold mb-3">
+          <span>Swipe gallery</span>
+          <span>&larr; &rarr;</span>
+        </div>
+
+        {/* Horizontal Snap Strip on Mobile, Masonry Grid on sm+ */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-3 no-scrollbar sm:block sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:columns-2 lg:columns-4 sm:gap-4 sm:space-y-4">
           {galleryImages.map((item, idx) => {
             const aspectClass =
               item.aspect === 'tall'
-                ? 'aspect-[3/4]'
+                ? 'aspect-[4/5] sm:aspect-[3/4]'
                 : item.aspect === 'wide'
-                ? 'aspect-[4/3]'
-                : 'aspect-square';
+                ? 'aspect-[4/5] sm:aspect-[4/3]'
+                : 'aspect-[4/5] sm:aspect-square';
 
             return (
               <motion.button
@@ -67,9 +72,9 @@ export default function Gallery() {
                 onClick={() => setSelectedIdx(idx)}
                 initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.5, delay: (idx % 4) * 0.07 }}
-                className="group relative block w-full break-inside-avoid rounded-2xl overflow-hidden border border-charcoal/10 bg-peach text-left shadow-sm hover:shadow-xl transition-shadow"
+                className="group relative block w-[74vw] max-w-[280px] shrink-0 snap-center sm:w-full sm:max-w-none break-inside-avoid rounded-2xl overflow-hidden border border-charcoal/10 bg-peach text-left shadow-sm hover:shadow-xl transition-shadow"
               >
                 <SmartImage
                   src={item.src}

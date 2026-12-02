@@ -50,7 +50,12 @@ export default function WhyChooseUs() {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex sm:hidden items-center justify-between text-[11px] uppercase tracking-[0.18em] text-maroon/75 font-semibold mb-3">
+          <span>Swipe to explore</span>
+          <span>&larr; &rarr;</span>
+        </div>
+
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
           {FEATURES.map((feat, idx) => {
             const Icon = feat.icon;
             return (
@@ -58,10 +63,10 @@ export default function WhyChooseUs() {
                 key={feat.title}
                 initial={prefersReduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
                 whileHover={prefersReduced ? undefined : { y: -6 }}
-                className="group p-6 sm:p-7 rounded-3xl bg-peach/70 hover:bg-peach border border-maroon/12 transition-colors shadow-[0_8px_24px_rgba(20,16,14,0.05)]"
+                className="group w-[78vw] max-w-[290px] shrink-0 snap-center sm:w-auto sm:max-w-none p-6 sm:p-7 rounded-3xl bg-peach/70 hover:bg-peach border border-maroon/12 transition-colors shadow-[0_8px_24px_rgba(20,16,14,0.05)]"
               >
                 <div className="w-12 h-12 rounded-2xl bg-charcoal text-turmeric flex items-center justify-center mb-5 group-hover:bg-fire group-hover:text-cream transition-colors">
                   <Icon className="w-5 h-5" />
